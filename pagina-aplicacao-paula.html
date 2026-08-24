@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicação — Do Plantão ao Milhão</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #120f0a;
+    color: #fff;
+    padding: 24px 16px 60px;
+    line-height: 1.7;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #1c1710 0%, #3d2f14 55%, #6b4f1e 100%);
+    border-radius: 16px;
+    padding: 48px 32px;
+    text-align: center;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .header h1 { font-size: 32px; font-weight: 700; line-height: 1.25; margin-bottom: 14px; }
+  .header .sub { font-size: 14.5px; color: rgba(255, 255, 255, 0.72); max-width: 46ch; margin: 0 auto; }
+
+  .stitle { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+  .texto { font-size: 14px; color: rgba(255, 255, 255, 0.82); line-height: 1.8; margin-bottom: 8px; }
+  .texto:last-child { margin-bottom: 0; }
+
+  /* Formulário */
+  .form-card { background: #1c170f; border: 1px solid #c9a15a; border-radius: 14px; padding: 30px 28px; margin-bottom: 16px; }
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.88); margin-bottom: 7px; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%; background: #14110a; border: 1px solid #4a3a1f; border-radius: 8px;
+    padding: 11px 13px; color: #fff; font-family: inherit; font-size: 14px;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.3); }
+  input:focus, textarea:focus { outline: none; border-color: #c9a15a; box-shadow: 0 0 0 3px rgba(201, 161, 90, 0.18); }
+
+  .choice-group { display: flex; flex-wrap: wrap; gap: 9px; }
+  .choice-option {
+    display: flex; align-items: center; gap: 7px; background: #14110a; border: 1px solid #4a3a1f;
+    border-radius: 20px; padding: 8px 15px; font-size: 13px; color: rgba(255, 255, 255, 0.85); cursor: pointer;
+  }
+  .choice-option input { width: auto; margin: 0; accent-color: #c9a15a; }
+  .choice-option:has(input:checked) { border-color: #c9a15a; background: rgba(201, 161, 90, 0.12); color: #fff; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .submit-wrap { text-align: center; padding: 6px 0 0; }
+  .submit-btn {
+    background: #c9a15a; color: #120f0a; border: none; border-radius: 24px;
+    padding: 15px 38px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; width: 100%;
+  }
+  .submit-btn:hover { background: #e8bf72; }
+
+  .footer { text-align: center; padding: 20px 10px; font-size: 12px; color: rgba(255, 255, 255, 0.25); }
+
+  @media (max-width: 500px) {
+    .header { padding: 34px 20px; }
+    .header h1 { font-size: 25px; }
+    .form-card { padding: 22px 20px; }
+    .row2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Do plantão ao milhão — sem depender de convênio pra fechar a conta.</h1>
+    <div class="sub">Para o médico especialista que já é excelente tecnicamente e quer aprender, de verdade, a viver de paciente particular.</div>
+  </div>
+
+  <!-- Trocar a URL abaixo pelo endpoint real do Formspree (ex: https://formspree.io/f/xxxxxxxx) -->
+  <form action="https://formspree.io/f/SEU_ID_AQUI" method="POST" id="aplicacao">
+    <input type="hidden" name="_subject" value="Nova aplicação — Do Plantão ao Milhão">
+
+    <div class="form-card">
+      <div class="stitle">Vagas limitadas por turma — critério real de seleção.</div>
+      <div class="texto" style="margin-bottom:20px;">Preencha com atenção. Se fizer sentido pro seu momento, nossa equipe entra em contato.</div>
+
+      <div class="row2">
+        <div class="field"><label>Nome completo</label><input type="text" name="nome" placeholder="Seu nome" required></div>
+        <div class="field"><label>Especialidade</label><input type="text" name="especialidade" placeholder="Ex: Dermatologia" required></div>
+      </div>
+
+      <div class="row2">
+        <div class="field"><label>WhatsApp</label><input type="tel" name="whatsapp" placeholder="(00) 00000-0000" required></div>
+        <div class="field"><label>E-mail</label><input type="email" name="email" placeholder="seu@email.com" required></div>
+      </div>
+
+      <div class="field">
+        <label>Você já tem consultório próprio?</label>
+        <div class="choice-group">
+          <label class="choice-option"><input type="radio" name="tem_consultorio" value="Sim" required> Sim</label>
+          <label class="choice-option"><input type="radio" name="tem_consultorio" value="Não"> Não</label>
+          <label class="choice-option"><input type="radio" name="tem_consultorio" value="Parcial"> Parcial — divido espaço</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Quanto da sua renda vem hoje de convênio e plantão?</label>
+        <div class="choice-group">
+          <label class="choice-option"><input type="radio" name="renda_convenio_plantao" value="Quase tudo" required> Quase tudo</label>
+          <label class="choice-option"><input type="radio" name="renda_convenio_plantao" value="Mais da metade"> Mais da metade</label>
+          <label class="choice-option"><input type="radio" name="renda_convenio_plantao" value="Uma parte"> Uma parte</label>
+          <label class="choice-option"><input type="radio" name="renda_convenio_plantao" value="Já saí de vez"> Já saí de vez</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Faturamento mensal aproximado hoje</label>
+        <div class="choice-group">
+          <label class="choice-option"><input type="radio" name="faturamento" value="Até R$15 mil" required> Até R$15 mil</label>
+          <label class="choice-option"><input type="radio" name="faturamento" value="R$15 a 30 mil"> R$15 a 30 mil</label>
+          <label class="choice-option"><input type="radio" name="faturamento" value="R$30 a 60 mil"> R$30 a 60 mil</label>
+          <label class="choice-option"><input type="radio" name="faturamento" value="Acima de R$60 mil"> Acima de R$60 mil</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O que mais te impede hoje de viver 100% de particular?</label>
+        <textarea name="maior_trava" placeholder="Conte em poucas palavras — isso ajuda a gente a entender seu momento antes da conversa."></textarea>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn">Quero aplicar</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="footer">Do Plantão ao Milhão · Método PEV</div>
+
+</div>
+</body>
+</html>
